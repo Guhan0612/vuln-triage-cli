@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+  <Report name="Internal_VAPT_Scan">
+    <ReportHost name="10.10.14.25">
+      <HostProperties>
+        <tag name="host-ip">10.10.14.25</tag>
+        <tag name="operating-system">Microsoft Windows Server 2008 R2 Enterprise Service Pack 1</tag>
+      </HostProperties>
+      <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="4" pluginID="97833" pluginName="MS17-010: Security Update for Microsoft Windows SMB Server (4013389) (ETERNALBLUE)">
+        <cvss3_base_score>9.8</cvss3_base_score>
+        <cve>CVE-2017-0144</cve>
+        <synopsis>The remote Windows host is affected by multiple vulnerabilities.</synopsis>
+        <description>The remote Windows host is missing security update 4013389. It is, therefore, affected by remote code execution vulnerabilities in SMBv1.</description>
+        <solution>Apply Microsoft security update 4013389 and disable SMBv1.</solution>
+      </ReportItem>
+      <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="2" pluginID="57608" pluginName="SMB Signing not required">
+        <cvss3_base_score>5.3</cvss3_base_score>
+        <synopsis>Signing is not required on the remote SMB server.</synopsis>
+        <description>An unauthenticated, remote attacker can exploit this to conduct NTLM relay attacks against the remote host.</description>
+        <solution>Enforce message signing in the host's configuration.</solution>
+      </ReportItem>
+    </ReportHost>
+  </Report>
+</NessusClientData_v2>

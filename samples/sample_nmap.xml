@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -sC -oX samples/sample_nmap.xml 10.10.14.25" startstr="Fri Dec 11 20:30:00 2026">
+  <host>
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.10.14.25" addrtype="ipv4"/>
+    <hostnames><hostname name="corp-filesrv01.local" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="21">
+        <state state="open" reason="syn-ack"/>
+        <service name="ftp" product="vsftpd" version="2.3.4" ostype="Unix"/>
+        <script id="ftp-anon" output="Anonymous FTP login allowed (FTP code 230)"/>
+      </port>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="7.2p2 Ubuntu 4ubuntu2.8" ostype="Linux"/>
+      </port>
+      <port protocol="tcp" portid="445">
+        <state state="open" reason="syn-ack"/>
+        <service name="microsoft-ds" product="Windows Server 2008 R2 SP1 microsoft-ds" ostype="Windows"/>
+        <script id="smb-security-mode" output="message_signing: disabled (dangerous, but default)"/>
+      </port>
+      <port protocol="tcp" portid="6379">
+        <state state="open" reason="syn-ack"/>
+        <service name="redis" product="Redis key-value store" version="5.0.7"/>
+      </port>
+    </ports>
+  </host>
+</nmaprun>
